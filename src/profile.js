@@ -32,7 +32,7 @@ export const profile = {
 
 export const links = {
   email: 'juandaalzate11@gmail.com', // tu correo electrónico
-  linkedin: '[enlace de tu LinkedIn]', // link de tu perfil de LinkedIn
+  linkedin: 'https://www.linkedin.com/in/juan-david-alzate-serna-9a2576405/', // link de tu perfil de LinkedIn
   github: 'https://github.com/juanda1121', // link de tu perfil de GitHub
 };
 
@@ -40,7 +40,6 @@ export const links = {
 export const suggestions = [
   '¿Qué experiencia tienes?',
   '¿Por qué deberíamos contratarte?',
-  '¿Qué proyectos has desarrollado?',
   '¿Qué estudios tienes?',
   '¿Qué tecnologías manejas?',
 ];
@@ -56,52 +55,35 @@ export const experience = [
   },
 ];
 
-export const projects = [
-  {
-    title: 'CV interactivo con IA',
-    description:
-      'Esta misma web: un chat que responde preguntas sobre mi hoja de vida usando solo mi información. Con respaldo automático entre Claude, Gemini y Grok.',
-    tags: ['React', 'Vite', 'Node.js', 'Vercel'],
-    link: '',
-    question: '¿Cómo funciona esta web?',
-  },
-  {
-    title: '[Nombre de otro proyecto]',
-    description: '[Qué hace, con qué tecnologías lo hiciste y cuál fue tu parte.]',
-    tags: [],
-    link: '[enlace al proyecto o al repositorio]',
-    question: '¿Qué hace este proyecto?',
-  },
-];
-
 export const education = [
   {
     title: 'Tecnólogo en Análisis y Desarrollo de Software',
-    org: '[Institución]',
-    period: '[Años]',
-    description: '[En qué te enfocaste o qué aprendiste.]',
-    question: '¿Qué aprendiste en tu formación?',
+    org: 'SENA',
+    period: 'Enero 2024 - Abril 2026',
+    description: 'Me enfoco mas en ser un desarrollador full stack, con conocimientos en desarrollo web y móvil, bases de datos y metodologías ágiles.',
+    question: '¿Qué aprendiste en tu formación?', 
   },
 ];
 
 // Borra lo que no manejes y agrega lo que sí.
 export const skillGroups = [
-  { title: 'Frontend', items: ['React', 'JavaScript', 'HTML', 'CSS'] },
-  { title: 'Backend', items: ['Node.js', 'Express'] },
-  { title: 'Herramientas', items: ['Git', 'GitHub', 'VS Code', 'Vercel'] },
-  { title: 'Inteligencia artificial', items: ['API de Claude', 'API de Gemini', 'API de Grok'] },
+  { title: 'Frontend', items: ['React', 'JavaScript', 'HTML', 'CSS', 'Boopstrap', 'Tailwind', 'UI/UX'] },
+  { title: 'Backend', items: ['Node.js', 'Express', 'Python basico', 'Php basico'] },
+  { title: 'Herramientas', items: ['Git', 'GitHub', 'VS Code','Power Bi', 'Jira'] },
+  { title: 'Bases de datos', items: ['Mongo DB', 'PostgreSQL'] },
+  { title: 'Inteligencia artificial', items: ['Claude code', 'Gemini', 'Grok', 'Chat GPT'] },
 ];
 export const techQuestion = '¿Cuáles usas más?';
 
 // Sección "Cómo está hecha esta web". Ya está escrita para este proyecto.
 export const howItsMade = [
   {
-    title: 'Hecha con React y Vite',
+    title: 'Hecha con React y Node.js',
     text: 'La página es una app de React. Las tarjetas y los botones salen de un solo archivo de datos, así que cambiar mi información no exige tocar el diseño.',
   },
   {
     title: 'Cómo responde el chat',
-    text: 'Una función en Vercel recibe tu pregunta, le agrega mi hoja de vida y se la envía a una IA con la instrucción de responder solo con esa información.',
+    text: 'Una funcion con node.js manda una peticion a la apiKEY de cada proveedor de IA (Claude, Gemini y Grok) y devuelve la respuesta. Alli busca en mi información y arma la respuesta. ',
   },
   {
     title: 'Con respaldo',
@@ -118,12 +100,14 @@ export const contact = {
 // Úsalo para lo que quieras que la IA sepa y no esté en las tarjetas.
 export const aiNotes = `
 POR QUÉ CONTRATARME:
-[Tus fortalezas reales: cómo aprendes, cómo resuelves problemas, cómo trabajas en equipo.]
+Por que soy una persona responsable, comprometida y con muchas ganas de aprender y crecer profesionalmente. Me gusta trabajar en equipo y aportar ideas para mejorar los proyectos en los que participo.
 
 IDIOMAS:
 - Español: nativo
-- Inglés: [nivel]
+- Inglés: Nivel intermedio (B1)
 
 OTROS DATOS:
-- [Cualquier cosa que quieras que la IA pueda contestar.]
+- Tengo diversos proyectos con diversas dificultades en mi repositorio de GitHub, los cuales me han permitido aprender y mejorar mis habilidades en el desarrollo de software.
+- Me gusta el desarrollo de software y la inteligencia artificial, por lo que siempre estoy buscando aprender nuevas tecnologías y herramientas para mejorar mis habilidades y conocimientos en estas áreas.
+- Me gustaria tener una oportunidad de trabajo en una empresa que me premita crecer profesionalmente y aportar mis conocimientos y habilidades en el desarrollo de software y la inteligencia artificial.
 `;
