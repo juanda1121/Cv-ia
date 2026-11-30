@@ -17,14 +17,14 @@
 export const isFilled = (value) => Boolean(value) && !String(value).includes('[');
 
 export const profile = {
-  name: 'Juan David Alzate Serna',
-  firstName: 'Juan',
+  name: 'Juan David ',
+firstName: 'Alzate Serna', // tu nombre completo
   initials: 'JD', // se muestra mientras no pongas tu foto
-  role: '',
+  role: 'Desarrollador de software', // tu rol profesional
   availability: 'Disponible de inmediato', // Disponibilidad
   location: 'Santa rosa de Cabal, Risaralda, Colombia', // Lugar donde recide
   summary:
-    'Tecnólogo en Análisis y Desarrollo de Software. Construyo aplicaciones web con React, Node.js y Express.',
+    'Tecnólogo en Análisis y Desarrollo de Software. Construyo aplicaciones web con React, Node.js y otras tecnologias.',
   photo: '/foto.jpg', // archivo en la carpeta public
   cvFile: '/cv-juanda.pdf', // archivo en la carpeta public
   cvFileName: 'CV-Juanda.pdf', // nombre con el que se descarga
