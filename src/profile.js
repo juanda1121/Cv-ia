@@ -1,30 +1,30 @@
 // =====================================================================
 //  EDITA SOLO ESTE ARCHIVO. Es la ÚNICA fuente de tus datos:
 //   - la página lo muestra (encabezado, tarjetas, botones)
-//   - la IA lo lee (lib/cv.js arma el CV que ella conoce a partir de aquí)
-//  Así la página y la IA nunca se contradicen.
+//   - el asistente local responde usando la información definida aquí
+//  Así la página y el asistente nunca se contradicen.
 //
 //  Reglas:
 //   - Lo que esté entre [corchetes] es relleno: reemplázalo con datos reales.
-//     Si lo dejas, la página lo muestra en gris cursiva y la IA dirá
-//     que no tiene ese dato.
+//     Si lo dejas, la página lo muestra en gris cursiva y el asistente
+//     no lo usará en sus respuestas.
 //   - Enlaces entre [corchetes] (correo, LinkedIn, GitHub): el botón no aparece
 //     hasta que pongas el enlace real.
-//   - No inventes nada: lo que escribas aquí se lo dirá la IA a los reclutadores.
+//   - No inventes nada: el asistente usará estos datos para responder.
 // =====================================================================
 
 // Devuelve false si el valor está vacío o todavía tiene [corchetes] de relleno.
 export const isFilled = (value) => Boolean(value) && !String(value).includes('[');
 
 export const profile = {
-  name: 'Juan David ',
-firstName: 'Alzate Serna', // tu nombre completo
+  name: 'Juan David Alzate Serna',
+  firstName: 'Juan David Alzate Serna', // tu nombre completo
   initials: 'JD', // se muestra mientras no pongas tu foto
   role: 'Desarrollador de software', // tu rol profesional
   availability: 'Disponible de inmediato', // Disponibilidad
   location: 'Santa rosa de Cabal, Risaralda, Colombia', // Lugar donde recide
   summary:
-    'Tecnólogo en Análisis y Desarrollo de Software. Construyo aplicaciones web con React, Node.js y otras tecnologias.',
+    'Tecnólogo en Análisis y Desarrollo de Software.',
   photo: '/foto.jpg', // archivo en la carpeta public
   cvFile: '/cv-juanda.pdf', // archivo en la carpeta public
   cvFileName: 'CV-Juanda.pdf', // nombre con el que se descarga
@@ -50,7 +50,7 @@ export const experience = [
     title: 'Desarrollo de software',
   org: 'Comunicacion Claro S.A.S',
     period: 'Octubre 2025 - Abril 2026',
-    description: '[Qué hiciste, con qué tecnologías y qué lograste.]',
+    description: 'Desarrollador de software en la empresa Comunicacion Claro S.A.S, donde me desempeño como desarrollador full stack, trabajando en proyectos de desarrollo web y móvil, bases de datos y metodologías ágiles.',
     question: '¿Qué hiciste en esta experiencia?',
   },
 ];
@@ -61,6 +61,20 @@ export const education = [
     org: 'SENA',
     period: 'Enero 2024 - Abril 2026',
     description: 'Me enfoco mas en ser un desarrollador full stack, con conocimientos en desarrollo web y móvil, bases de datos y metodologías ágiles.',
+    question: '¿Qué aprendiste en tu formación?', 
+  },
+  {
+    title: 'Tecnico en Sistemas',
+    org: 'SENA',
+    period: 'Enero 2020 - Noviembre 2022',
+    description: 'Tecnico basico en sistemas de computacion en hardware y software, con conocimientos en mantenimiento de equipos de computo, redes y seguridad informática.',
+    question: '¿Qué aprendiste en tu formación?', 
+  },
+  {
+    title: 'Bachiller Academico',
+    org: 'Instituto Tecnico Marillac',
+    period: 'Enero 2016 - Abril 2022',
+    description: 'En el Instituto tecnico Marillac culmine mis estudios de bachillerato, donde me enfoque en el area de tecnico de sistemas y programacion basica. ',
     question: '¿Qué aprendiste en tu formación?', 
   },
 ];
@@ -83,11 +97,11 @@ export const howItsMade = [
   },
   {
     title: 'Cómo responde el chat',
-    text: 'Una funcion con node.js manda una peticion a la apiKEY de cada proveedor de IA (Claude, Gemini y Grok) y devuelve la respuesta. Alli busca en mi información y arma la respuesta. ',
+    text: 'El chat identifica el tema de cada pregunta y busca la respuesta en los datos de este perfil, sin conectarse a servicios de inteligencia artificial.',
   },
   {
-    title: 'Con respaldo',
-    text: 'Si un proveedor de IA falla, el chat pasa al siguiente: Claude, Gemini y Grok. Las claves viven en el servidor y nunca llegan al navegador.',
+    title: 'Respuestas sin IA',
+    text: 'Las respuestas se construyen con reglas y datos del CV. No requiere claves de API ni depende de servicios externos.',
   },
 ];
 
@@ -96,8 +110,7 @@ export const contact = {
   text: 'Escríbeme si tienes una vacante o un proyecto en mente.',
 };
 
-// Texto SOLO para la IA: no se muestra en la página.
-// Úsalo para lo que quieras que la IA sepa y no esté en las tarjetas.
+// Notas usadas por las respuestas automáticas; no se muestran en la página.
 export const aiNotes = `
 POR QUÉ CONTRATARME:
 Por que soy una persona responsable, comprometida y con muchas ganas de aprender y crecer profesionalmente. Me gusta trabajar en equipo y aportar ideas para mejorar los proyectos en los que participo.

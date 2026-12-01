@@ -14,13 +14,15 @@ export default function App() {
     <main className="page">
       <div className="layout">
         <Header />
-        <Chat />
+        <div className="area-chat">
+          <Chat />
+        </div>
         <Actions />
         <Summary />
         <HowItsMade />
         <Contact />
         <footer className="footer area-footer">
-          © {new Date().getFullYear()} {profile.name}. Hecha con React y Vercel.
+          © {new Date().getFullYear()} {profile.name}. Hecho con React, Node.js y Vercel.
         </footer>
       </div>
     </main>

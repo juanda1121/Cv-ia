@@ -9,14 +9,26 @@ export default function Contact() {
       <div className="contact-text">
         <h2 id="contact-title">{contact.title}</h2>
         <p>{contact.text}</p>
-        {hasEmail && <p className="contact-detail">{links.email}</p>}
-        {isFilled(profile.location) && <p className="contact-detail">{profile.location}</p>}
+        {hasEmail && (
+          <>
+            <p className="contact-detail contact-email-label">Contáctame al correo</p>
+            <p className="contact-detail contact-detail-with-icon">
+              <Icon name="mail" size={16} />
+              <span>{links.email}</span>
+            </p>
+          </>
+        )}
+        {isFilled(profile.location) && (
+          <p className="contact-detail contact-detail-with-icon">
+            <Icon name="pin" size={16} />
+            <span>{profile.location}</span>
+          </p>
+        )}
       </div>
       {hasEmail && (
-        <a className="btn btn-sun" href={`mailto:${links.email}`}>
-          <Icon name="mail" size={18} />
-          Enviar un correo
-        </a>
+        <div className="contact-mail-art" aria-hidden="true">
+          <Icon name="mail" size={40} />
+        </div>
       )}
     </section>
   );

@@ -8,7 +8,7 @@ const API_URL = '/api/chat';
 
 const GREETING = {
   role: 'assistant',
-  content: `Hola, soy la IA de ${profile.firstName}. Pregúntame por su experiencia, estudios, proyectos o tecnologías y te respondo con la información de su hoja de vida.`,
+  content: `Hola, soy el asistente del CV de ${profile.firstName}. Pregúntame por su experiencia, estudios, proyectos o tecnologías y te respondo con la información de su hoja de vida.`,
 };
 
 export default function Chat() {
@@ -34,7 +34,7 @@ export default function Chat() {
     setLoading(true);
 
     try {
-      // El saludo inicial es solo de la interfaz, no se envía a la IA.
+      // El saludo inicial es solo de la interfaz, no se envía al servidor.
       const res = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -72,14 +72,14 @@ export default function Chat() {
   }
 
   return (
-    <section className="chat area-chat" id="chat" aria-labelledby="chat-title">
+    <section className="chat" id="chat" aria-labelledby="chat-title">
       <div className="chat-head">
         <Avatar size="sm" />
         <div>
-          <h2 id="chat-title">Pregúntale a la IA de {profile.firstName}</h2>
+          <h2 id="chat-title">Asistente del CV de {profile.firstName}</h2>
           <p className="chat-sub">
             <span className="dot" />
-            Responde solo con su hoja de vida
+            Respuestas basadas en su hoja de vida
           </p>
         </div>
       </div>
@@ -133,11 +133,10 @@ export default function Chat() {
         </form>
 
         <details className="ai-note">
-          <summary>Las respuestas las genera una IA</summary>
+          <summary>Cómo se construyen las respuestas</summary>
           <p>
-            Responde únicamente con la información de la hoja de vida de {profile.firstName}. Si no
-            tiene un dato, te lo dirá. Puede equivocarse: para confirmar algo importante, escríbele
-            directamente.
+            El asistente detecta el tema de tu pregunta y busca información en el CV de {profile.firstName}.
+            No necesita una API key. Si no encuentra ese tema en el CV, te lo dirá.
           </p>
         </details>
       </div>

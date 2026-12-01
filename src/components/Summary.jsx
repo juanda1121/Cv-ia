@@ -1,7 +1,6 @@
 import Icon from './Icon.jsx';
 import {
   experience,
-  projects,
   education,
   skillGroups,
   techQuestion,
@@ -74,18 +73,6 @@ export default function Summary() {
             meta={`${e.org}, ${e.period}`}
             description={e.description}
             question={e.question}
-          />
-        ))}
-        {projects.map((p) => (
-          <Item
-            key={p.title}
-            icon="folder"
-            label="Proyectos"
-            title={p.title}
-            description={p.description}
-            tags={p.tags}
-            question={p.question}
-            link={p.link}
           />
         ))}
         {education.map((e) => (

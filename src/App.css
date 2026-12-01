@@ -104,10 +104,9 @@ p {
       'chat contact'
       'footer footer';
   }
-  .area-chat {
+  .area-chat > .chat {
     position: sticky;
-    top: 20px;
-    align-self: start;
+    top: max(32px, calc((100vh - 620px) / 2));
   }
 }
 
@@ -525,6 +524,113 @@ p {
   gap: 10px;
 }
 
+.email-action {
+  position: relative;
+  min-width: 0;
+}
+
+.email-action > .btn {
+  width: 100%;
+}
+
+.email-action-sun {
+  display: inline-flex;
+}
+
+.email-action-sun > .btn {
+  width: auto;
+}
+
+.email-popover {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 10px);
+  left: 0;
+  width: min(340px, calc(100vw - 48px));
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 16px 36px rgba(10, 60, 55, 0.18);
+}
+
+.email-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.email-popover-head h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.email-popover-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--muted);
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  background: #f2f7f6;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.email-popover-close:hover {
+  color: var(--primary-strong);
+  background: var(--primary-soft);
+}
+
+.email-address {
+  margin: 12px 0;
+  padding: 10px 12px;
+  color: var(--primary-strong);
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+  user-select: text;
+  background: #f2f7f6;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.email-copy-button {
+  width: 100%;
+}
+
+.email-copy-status {
+  min-height: 1.3em;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.email-compose-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 9px 12px;
+  color: var(--primary-strong);
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.email-compose-link:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
 /* ---------- Resumen ---------- */
 .stack {
   display: grid;
@@ -711,16 +817,75 @@ p {
   font-weight: 400;
 }
 
+.contact .contact-email-label {
+  margin-top: 12px;
+  color: #fff;
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.contact .contact-detail-with-icon {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.contact-detail-with-icon .icon {
+  flex: none;
+  margin-top: 3px;
+  color: var(--sun);
+}
+
+.contact-detail-with-icon span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-mail-art {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 80px;
+  height: 64px;
+  margin-right: 36px;
+  color: var(--sun);
+  background: rgba(242, 182, 61, 0.14);
+  border: 1px solid rgba(242, 182, 61, 0.36);
+  border-radius: 16px;
+}
+
+@media (max-width: 1199px) {
+  .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .contact .contact-text {
+    width: 100%;
+  }
+  .contact .contact-mail-art {
+    grid-column: 1;
+    justify-self: center;
+    margin: 0;
+  }
+}
+
 /* ---------- Pie ---------- */
 .footer {
   padding: 4px 4px 0;
   font-size: 0.85rem;
   color: var(--muted);
+  text-align: center;
 }
 
 /* ---------- Celulares pequeños ---------- */
 @media (max-width: 420px) {
   .contact .btn {
+    width: 100%;
+  }
+  .contact .email-action-sun {
     width: 100%;
   }
   .avatar-lg {
@@ -738,3 +903,5 @@ p {
     transition: none !important;
   }
 }
+
+

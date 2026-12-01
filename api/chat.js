@@ -1,8 +1,8 @@
-import { askWithFallback } from '../lib/providers.js';
+import { answerFromCV } from '../lib/answers.js';
 
 // Límite sencillo por IP: 12 preguntas por minuto.
 // En Vercel cada instancia lleva su propia cuenta, así que es una protección básica,
-// no absoluta. Lo más importante sigue siendo poner un límite de gasto en cada proveedor.
+// no absoluta.
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS = 12;
 const hits = new Map();
@@ -59,13 +59,6 @@ export default async function handler(req, res) {
     return res.status(400).json({ reply: 'No recibí ninguna pregunta.' });
   }
 
-  try {
-    const { reply, provider } = await askWithFallback(recent);
-    return res.status(200).json({ reply, provider });
-  } catch (err) {
-    console.error(err.message);
-    return res.status(503).json({
-      reply: 'Ahora mismo no puedo responder. Inténtalo de nuevo en un momento o escríbele directamente a Juanda.',
-    });
-  }
+  const question = recent[recent.length - 1].content;
+  return res.status(200).json({ reply: answerFromCV(question), provider: 'local' });
 }
