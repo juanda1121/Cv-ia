@@ -97,11 +97,11 @@ export const howItsMade = [
   },
   {
     title: 'Cómo responde el chat',
-    text: 'El chat identifica el tema de cada pregunta y busca la respuesta en los datos de este perfil, sin conectarse a servicios de inteligencia artificial.',
+    text: 'Gemini recibe el PDF de la hoja de vida junto con la pregunta y responde usando solo la información de ese documento.',
   },
   {
-    title: 'Respuestas sin IA',
-    text: 'Las respuestas se construyen con reglas y datos del CV. No requiere claves de API ni depende de servicios externos.',
+    title: 'Respuestas basadas en el CV',
+    text: 'Si el PDF no contiene la respuesta, el asistente lo reconoce en vez de inventar información.',
   },
 ];
 

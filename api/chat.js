@@ -1,4 +1,5 @@
-import { answerFromCV } from '../lib/answers.js';
+import { askGemini } from '../lib/providers.js';
+import { readCVText } from '../lib/pdf.js';
 
 // Límite sencillo por IP: 12 preguntas por minuto.
 // En Vercel cada instancia lleva su propia cuenta, así que es una protección básica,
@@ -47,10 +48,10 @@ export default async function handler(req, res) {
     return res.status(400).json({ reply: 'No recibí ninguna pregunta.' });
   }
 
-  // Solo los últimos 10 mensajes, con roles válidos y texto recortado (controla costos).
-  const recent = messages.slice(-10).map((m) => ({
+  // Solo los últimos 6 mensajes, con roles válidos y texto recortado (controla costos).
+  const recent = messages.slice(-6).map((m) => ({
     role: m?.role === 'assistant' ? 'assistant' : 'user',
-    content: String(m?.content ?? '').slice(0, 1000),
+    content: String(m?.content ?? '').slice(0, 700),
   }));
 
   // La conversación debe empezar y terminar con un mensaje del usuario.
@@ -60,5 +61,25 @@ export default async function handler(req, res) {
   }
 
   const question = recent[recent.length - 1].content;
-  return res.status(200).json({ reply: answerFromCV(question), provider: 'local' });
+  if (!process.env.GEMINI_API_KEY) {
+    return res.status(503).json({
+      reply: 'El chat no está configurado todavía. Agrega GEMINI_API_KEY en las variables de entorno del servidor.',
+    });
+  }
+
+  try {
+    const cvText = await readCVText();
+    const reply = await askGemini(recent, cvText);
+    return res.status(200).json({ reply, provider: 'gemini' });
+  } catch (error) {
+    console.error(`[chat] No se pudo consultar Gemini: ${error.message}`);
+    if (error?.name === 'TimeoutError' || /timeout|aborted/i.test(error?.message || '')) {
+      return res.status(504).json({
+        reply: 'Gemini está tardando más de lo esperado. Inténtalo de nuevo en unos segundos.',
+      });
+    }
+    return res.status(502).json({
+      reply: 'No pude consultar Gemini en este momento. Revisa la clave, el modelo y la cuota de la API e inténtalo de nuevo.',
+    });
+  }
 }

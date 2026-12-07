@@ -8,7 +8,7 @@ const API_URL = '/api/chat';
 
 const GREETING = {
   role: 'assistant',
-  content: `Hola, soy el asistente del CV de ${profile.firstName}. Pregúntame por su experiencia, estudios, proyectos o tecnologías y te respondo con la información de su hoja de vida.`,
+  content: `Hola, soy el asistente del CV de ${profile.firstName}. Pregúntame por su experiencia, estudios, tecnologías y te respondo con la información de su hoja de vida.`,
 };
 
 export default function Chat() {
@@ -135,8 +135,7 @@ export default function Chat() {
         <details className="ai-note">
           <summary>Cómo se construyen las respuestas</summary>
           <p>
-            El asistente detecta el tema de tu pregunta y busca información en el CV de {profile.firstName}.
-            No necesita una API key. Si no encuentra ese tema en el CV, te lo dirá.
+            Gemini consulta el texto extraído del PDF de la hoja de vida de {profile.firstName}. Si el documento no contiene la respuesta, el asistente lo indicará en lugar de inventar datos.
           </p>
         </details>
       </div>

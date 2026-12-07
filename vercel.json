@@ -1,6 +1,9 @@
 {
   "functions": {
-    "api/chat.js": { "maxDuration": 30 },
+    "api/chat.js": {
+      "maxDuration": 60,
+      "includeFiles": "public/cv-juanda.pdf"
+    },
     "api/session.js": { "maxDuration": 10 }
   },
   "headers": [
