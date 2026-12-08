@@ -58,14 +58,14 @@ export const experience = [
 export const education = [
   {
     title: 'Tecnólogo en Análisis y Desarrollo de Software',
-    org: 'SENA',
+    org: 'Servicio Nacional de Aprendizaje (SENA)',
     period: 'Enero 2024 - Abril 2026',
     description: 'Me enfoco mas en ser un desarrollador full stack, con conocimientos en desarrollo web y móvil, bases de datos y metodologías ágiles.',
     question: '¿Qué aprendiste en tu formación?', 
   },
   {
     title: 'Tecnico en Sistemas',
-    org: 'SENA',
+    org: 'Servicio Nacional de Aprendizaje (SENA)',
     period: 'Enero 2020 - Noviembre 2022',
     description: 'Tecnico basico en sistemas de computacion en hardware y software, con conocimientos en mantenimiento de equipos de computo, redes y seguridad informática.',
     question: '¿Qué aprendiste en tu formación?', 
@@ -73,7 +73,7 @@ export const education = [
   {
     title: 'Bachiller Academico',
     org: 'Instituto Tecnico Marillac',
-    period: 'Enero 2016 - Abril 2022',
+    period: 'Enero 2016 - Diciembre 2022',
     description: 'En el Instituto tecnico Marillac culmine mis estudios de bachillerato, donde me enfoque en el area de tecnico de sistemas y programacion basica. ',
     question: '¿Qué aprendiste en tu formación?', 
   },
