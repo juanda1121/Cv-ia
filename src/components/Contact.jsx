@@ -1,4 +1,5 @@
 import Icon from './Icon.jsx';
+import EmailPopover from './EmailPopover.jsx';
 import { contact, links, profile, isFilled } from '../profile.js';
 
 export default function Contact() {
@@ -26,8 +27,8 @@ export default function Contact() {
         )}
       </div>
       {hasEmail && (
-        <div className="contact-mail-art" aria-hidden="true">
-          <Icon name="mail" size={40} />
+        <div className="contact-mail-art">
+          <EmailPopover variant="sun" iconOnly />
         </div>
       )}
     </section>

@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import Icon from './Icon.jsx';
 import { links, isFilled } from '../profile.js';
 
-export default function EmailPopover({ label = 'Correo', variant = 'soft' }) {
+export default function EmailPopover({ label = 'Correo', variant = 'soft', iconOnly = false }) {
   const [isOpen, setIsOpen] = useState(false);
   const [copyStatus, setCopyStatus] = useState('');
   const actionRef = useRef(null);
@@ -49,6 +49,7 @@ export default function EmailPopover({ label = 'Correo', variant = 'soft' }) {
         ref={buttonRef}
         className={`btn ${variant === 'sun' ? 'btn-sun' : 'btn-soft'}`}
         type="button"
+        aria-label={iconOnly ? 'Abrir opciones de correo' : undefined}
         aria-haspopup="dialog"
         aria-expanded={isOpen}
         aria-controls={popoverId}
@@ -57,8 +58,8 @@ export default function EmailPopover({ label = 'Correo', variant = 'soft' }) {
           setIsOpen((open) => !open);
         }}
       >
-        <Icon name="mail" size={variant === 'sun' ? 18 : 17} />
-        {label}
+        <Icon name="mail" size={iconOnly ? 40 : variant === 'sun' ? 18 : 17} />
+        {!iconOnly && label}
       </button>
       {isOpen && (
         <div className="email-popover" id={popoverId} role="dialog" aria-labelledby={`${popoverId}-title`}>
@@ -82,9 +83,14 @@ export default function EmailPopover({ label = 'Correo', variant = 'soft' }) {
             Copiar correo
           </button>
           <p className="email-copy-status" aria-live="polite">{copyStatus}</p>
-          <a className="email-compose-link" href={`mailto:${links.email}`}>
+          <a
+            className="email-compose-link"
+            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(links.email)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <Icon name="mail" size={17} />
-            Abrir aplicación de correo
+            Redactar en Gmail
           </a>
         </div>
       )}

@@ -844,16 +844,37 @@ p {
 }
 
 .contact-mail-art {
-  display: grid;
-  place-items: center;
   flex: none;
   width: 80px;
   height: 64px;
   margin-right: 36px;
+}
+
+.contact-mail-art .email-action-sun {
+  width: 100%;
+  height: 100%;
+}
+
+.contact-mail-art .email-action-sun > .btn {
+  width: 100%;
+  height: 100%;
+  padding: 0;
   color: var(--sun);
   background: rgba(242, 182, 61, 0.14);
   border: 1px solid rgba(242, 182, 61, 0.36);
   border-radius: 16px;
+}
+
+.contact-mail-art .email-popover {
+  top: auto;
+  right: auto;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.contact-mail-art .email-address {
+  color: var(--primary-strong);
 }
 
 @media (max-width: 1199px) {
