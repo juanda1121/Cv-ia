@@ -79,7 +79,7 @@ export default async function handler(req, res) {
       });
     }
     return res.status(502).json({
-      reply: 'No pude consultar Gemini en este momento. Revisa la clave, el modelo y la cuota de la API e inténtalo de nuevo.',
+      reply: 'No pude consultar Gemini en este momento. Inténtalo de nuevo en unos segundos.',
     });
   }
 }
